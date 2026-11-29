@@ -12,7 +12,8 @@
   },
   "devDependencies": {
     "vite": "^8.4.0",
-    "@capacitor/cli": "^8.6.3"
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/assets": "^4.0.0"
   },
   "dependencies": {
     "@aparajita/capacitor-secure-storage": "^8.0.1",
