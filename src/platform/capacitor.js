@@ -5,6 +5,7 @@ const PFX = 'alpaca';
 
 export default async function nativePlatform() {
   const { SecureStorage } = await import('@aparajita/capacitor-secure-storage');
+  const { Browser } = await import('@capacitor/browser');
   const cache = new Map(); // 'main' or a slot id -> { id, secret }
   const name = (slot) => (slot === 'main' ? PFX : PFX + '.' + slot);
 
@@ -32,6 +33,8 @@ export default async function nativePlatform() {
 
   return {
     name: 'android',
+    // Links open in an in-app browser tab (Chrome Custom Tab) that closes back into the app.
+    openExternal: (url) => Browser.open({ url, presentationStyle: 'popover' }).catch(() => { window.open(url, '_blank'); }),
     keys: {
       get: () => cache.get('main') || null,
       set: (v) => put('main', v),

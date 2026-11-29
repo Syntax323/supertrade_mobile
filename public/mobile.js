@@ -237,6 +237,15 @@
     toggleMenu(fb, menu);
   })();
 
+  /* news articles open in the in-app browser tab (Android) instead of leaving the app */
+  const nl = $('#newslist');
+  if (nl) nl.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || !window.platform || typeof window.platform.openExternal !== 'function') return;
+    e.preventDefault();
+    window.platform.openExternal(a.href);
+  });
+
   /* no multichart / split view on the phone */
   try { if (S.multi && typeof setMulti === 'function') setMulti(false); } catch (_) {}
 
