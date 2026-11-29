@@ -66,11 +66,12 @@ function render(){
   const head='<thead><tr>'+COLS.map(([t,k])=>'<th data-k="'+k+'" title="Sort by '+t+'">'+t+(S.psort.k===k?(S.psort.dir>0?' ▲':' ▼'):'')+'</th>').join('')+'</tr></thead>';
   const body=[...P].sort(cmpP).map(p=>{
     const ch=+p.change_today*100,tp=+p.unrealized_pl,tpp=+p.unrealized_plpc*100,dp=+p.unrealized_intraday_pl;
-    return `<tr class="row" data-sym="${esc(p.symbol)}"><td><b>${esc(p.symbol)}</b>${+p.qty<0?' <small class="dn">short</small>':''}</td><td class="num">${+(+p.qty).toFixed(4)}</td>
-    <td class="num">${usd(+p.avg_entry_price)}</td><td class="num">${usd(+p.current_price)}${p.ext_pct!=null?`<div class="mu" style="font-size:11px;white-space:nowrap">Close ${usd(+p.close_price)} · <span class="${cls(p.ext_pct)}">${pc(p.ext_pct)}</span></div>`:''}</td>
+    return `<tr class="row" data-sym="${esc(p.symbol)}"><td><b>${esc(p.symbol)}</b>${+p.qty<0?' <small class="dn">short</small>':''}</td>
+    <td class="num">${usd(+p.current_price)}${p.ext_pct!=null?`<div class="mu" style="font-size:11px;white-space:nowrap">Close ${usd(+p.close_price)} · <span class="${cls(p.ext_pct)}">${pc(p.ext_pct)}</span></div>`:''}</td>
     <td class="num ${cls(ch)}">${pc(ch)}</td><td class="num ${cls(dp)}">${sg(dp)}</td>
     <td class="num">${usd(+p.market_value)}</td><td class="num ${cls(tp)}">${sg(tp)}</td><td class="num ${cls(tpp)}">${pc(tpp)}</td>
-    <td class="num">${tot?(Math.abs(+p.market_value)/tot*100).toFixed(1)+'%':'—'}</td></tr>`}).join('');
+    <td class="num">${tot?(Math.abs(+p.market_value)/tot*100).toFixed(1)+'%':'—'}</td>
+    <td class="num">${usd(+p.avg_entry_price)}</td><td class="num">${+(+p.qty).toFixed(4)}</td></tr>`}).join('');
   $('#pos').innerHTML=P.length?head+'<tbody>'+body+'</tbody>':'<tbody><tr><td class="empty">'+(S.mode==='ledger'?'No positions yet. Add your trades below.':'No open positions. Tap Trade to place an order.')+'</td></tr></tbody>';
   const open=['new','accepted','partially_filled','pending_new','pending_cancel','pending_replace','held'];
   $('#ords').innerHTML=S.orders.length?'<thead><tr><th>'+(S.mode==='ledger'?'Date':'Submitted')+'</th><th>Symbol</th><th>Side</th><th>Shares</th><th>Type</th><th>Status</th><th>Fill price</th><th>Total</th><th></th></tr></thead><tbody>'+
@@ -852,7 +853,7 @@ function drawPV(){
   const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,W,H);
   if(d.length<2)return;
   g.font='12px ui-monospace,Consolas,monospace';
-  const P={l:10,r:76,t:12,b:26};
+  const P={l:34,r:76,t:12,b:46};
   let lo=Math.min(...d.map(x=>x.c)),hi=Math.max(...d.map(x=>x.c));const pad=(hi-lo||1)*.08;lo-=pad;hi+=pad;
   const X=i=>P.l+(W-P.l-P.r)*i/(d.length-1),Y=v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
   pvGeo={P,W,n:d.length};
@@ -869,7 +870,12 @@ function drawPV(){
   }
   g.strokeStyle='#1c1c1c';g.fillStyle='#7d7d7d';g.lineWidth=1;g.textAlign='left';
   for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Math.round(Y(v))+.5;g.beginPath();g.moveTo(P.l,y);g.lineTo(W-P.r,y);g.stroke();g.fillText(Math.round(v).toLocaleString(),W-P.r+8,y+4)}
-  for(let i=0;i<4;i++){const k=Math.round((d.length-1)*i/3);g.textAlign=i===0?'left':i===3?'right':'center';g.fillText(d[k].d.length>10?(S.pvRange==='1D'?d[k].d.slice(11):d[k].d.slice(5)):d[k].d,X(k),H-8)}
+  {/* x labels: month and day only (time of day on the 1D range), angled so they never clip */
+    const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const lab=s=>S.pvRange==='1D'&&s.length>10?s.slice(11):MON[+s.slice(5,7)-1]+' '+(+s.slice(8,10));
+    g.fillStyle='#7d7d7d';g.textAlign='right';
+    for(let i=0;i<5;i++){const k=Math.round((d.length-1)*i/4);g.save();g.translate(X(k)+4,H-P.b+14);g.rotate(-Math.PI/4);g.fillText(lab(d[k].d),0,0);g.restore()}
+  }
   g.beginPath();d.forEach((p,i)=>i?g.lineTo(X(i),Y(p.c)):g.moveTo(X(i),Y(p.c)));
   g.strokeStyle=z.c>=a.c?'#00d26a':'#ff4d4f';g.lineWidth=1.75;g.lineJoin='round';g.stroke();
   if(pvHover>=0&&pvHover<d.length){
@@ -1466,7 +1472,7 @@ setInterval(()=>{
 
 /* ---------- Sorting for the positions table ---------- */
 S.psort=store.get('sm.psort',{k:'value',dir:-1});
-const COLS=[['Symbol','symbol'],['Shares','shares'],['Avg cost','avg'],['Price','price'],['Day %','daypct'],['Day P/L','daypl'],['Value','value'],['Total P/L','pl'],['Total %','plpct'],['Weight','weight']];
+const COLS=[['Symbol','symbol'],['Price','price'],['Day %','daypct'],['Day P/L','daypl'],['Value','value'],['Total P/L','pl'],['Total %','plpct'],['Weight','weight'],['Avg cost','avg'],['Shares','shares']];
 const SK={symbol:p=>p.symbol,shares:p=>+p.qty,avg:p=>+p.avg_entry_price,price:p=>+p.current_price,daypct:p=>+p.change_today,daypl:p=>+p.unrealized_intraday_pl,value:p=>Math.abs(+p.market_value),pl:p=>+p.unrealized_pl,plpct:p=>+p.unrealized_plpc,weight:p=>Math.abs(+p.market_value)};
 function cmpP(a,b){const f=SK[S.psort.k]||SK.value,x=f(a),y=f(b);return (typeof x==='string'?x.localeCompare(y):(x-y)||0)*S.psort.dir}
 
