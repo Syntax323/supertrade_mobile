@@ -1,0 +1,7 @@
+{
+  "appId": "com.stockmonitor.mobile",
+  "appName": "Stock Monitor",
+  "webDir": "dist",
+  "backgroundColor": "#000000",
+  "server": { "androidScheme": "https" }
+}

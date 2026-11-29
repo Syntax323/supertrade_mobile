@@ -1,0 +1,215 @@
+/* Phone layout: one column, bottom tab bar, bottom-sheet trading panel. Loaded after style.css. */
+:root{--nav:58px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+html,body{height:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body.mobile{height:calc(var(--vh,1vh)*100);font-size:15px}
+body.mobile input,body.mobile select,body.mobile textarea{font-size:16px}
+
+/* ---- things that only make sense with a mouse, keyboard or several windows ---- */
+.mobile .tabs,.mobile #splitbar,.mobile #menuwin,.mobile #winbtn,.mobile #splitbtn,.mobile #mcgo,.mobile #mcwrap,.mobile #tick,
+.mobile #rpm,.mobile #splitsel{display:none!important}
+.mobile .msec:has(#menuwin){display:none}
+
+/* ---- header: brand + menu on one row, the two numbers on the next ---- */
+.mobile #top{display:grid;grid-template-columns:auto auto 1fr;gap:2px 16px;padding:calc(10px + var(--safe-t)) 14px 10px;align-items:center}
+.mobile .brand{display:none}
+.mobile .right{display:contents}
+.mobile #menubtn{grid-column:3;grid-row:1;justify-self:end;font-size:24px;padding:4px 10px;min-width:44px;min-height:40px;color:var(--tx)}
+.mobile .metric:has(#pv){grid-column:1;grid-row:1}
+.mobile .metric:has(#pd){grid-column:2;grid-row:1;text-align:left}
+.mobile .metric .v{font-size:20px}
+.mobile .metric:has(#pd) .v{font-size:17px}
+.mobile .metric:has(#pd) .v small{font-size:12px;margin-left:4px}
+.mobile #status:empty{display:none}
+
+/* ---- scrolling area ---- */
+.mobile main{padding:12px 12px calc(var(--nav) + var(--safe-b) + 16px);-webkit-overflow-scrolling:touch}
+body.tradeopen.mobile main{padding-bottom:calc(calc(var(--vh,1vh)*54) + 12px)}
+body.tradeopen.mobile.tfull main{padding-bottom:calc(var(--nav) + 16px)}
+.mobile.tradeopen{padding-right:0}
+
+/* ---- bottom tab bar ---- */
+#mnav{display:none}
+.mobile #mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--chrome);border-top:1px solid var(--ln);padding-bottom:var(--safe-b)}
+#mnav button{flex:1;background:none;border:0;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--nav);padding:0;font-size:11px;cursor:pointer;position:relative}
+#mnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#mnav button.on{color:var(--tx)}
+#mnav button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;background:var(--ac)}
+
+/* ---- floating Trade button (paper accounts) ---- */
+.mobile #tradebtn.fab{position:fixed;right:14px;bottom:calc(var(--nav) + var(--safe-b) + 14px);z-index:44;background:#fff;color:#000;border:0;border-radius:24px;padding:12px 20px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.6);min-height:46px}
+.mobile #tradebtn.fab.on{display:none}
+.mobile #tradebtn.fab[hidden]{display:none!important}
+
+/* ---- Holdings ---- */
+.mobile .cards{grid-template-columns:1fr 1fr;gap:8px}
+.mobile #cards .card:last-child{grid-column:1/-1}
+.mobile .card .v{font-size:18px}
+.mobile .panel{padding:10px}
+.mobile .wrap table th:first-child,.mobile .wrap table td:first-child{position:sticky;left:0;background:#000;z-index:1}
+.mobile th,.mobile td{padding:10px 8px}
+.mobile .pvwrap{height:200px}
+.mobile .bar{flex-wrap:wrap}
+.mobile .bar .btn{min-height:40px}
+.mobile .ranges button{padding:8px 11px;font-size:13px}
+.mobile .btn{padding:9px 14px;min-height:40px}
+.mobile #orderform{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mobile #orderform input,.mobile #orderform select{width:100%}
+.mobile #orderform .btn{grid-column:1/-1}
+.mobile .pie canvas{width:200px;height:200px}
+.mobile .pie{display:block}
+.mobile #pieleg{min-width:0}
+.mobile #txq{width:100%!important}
+
+/* ---- Charts: tools, chart, then search + holdings underneath ---- */
+.mobile #t-charts.on{display:flex;flex-direction:column;height:auto;gap:10px}
+.mobile #ctools{gap:6px}
+.mobile #ctools .btn{padding:7px 11px;font-size:13px;min-height:38px}
+.mobile #tinfo{display:none}
+.mobile .ddm{min-width:230px;max-height:calc(var(--vh,1vh)*60);overflow:auto}
+.mobile .ddm .it{padding:11px 14px;font-size:15px}
+.mobile .ch-head{gap:8px}
+.mobile .ch-head .big{font-size:24px}
+.mobile .ctl{display:flex;flex-wrap:wrap;gap:6px 8px;width:100%}
+.mobile .ctl .ranges{flex-wrap:nowrap;gap:3px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.mobile .ctl .ranges::-webkit-scrollbar{display:none}
+.mobile .ctl .ranges button{flex:none;padding:7px 10px;font-size:13px;min-height:36px}
+.mobile .ctl #ctype{order:1}.mobile .ctl #cvreset{order:2;min-height:36px;padding:6px 12px}
+.mobile .ctl .ranges:not(#ctype){order:3;flex:1 1 100%}
+.mobile .cvwrap{flex:none;min-height:0;height:min(calc(var(--vh,1vh)*54),460px)}
+.mobile canvas{touch-action:none}
+.mobile #t-charts aside{max-height:none;overflow:visible}
+.mobile .item{padding:12px 8px}
+.mobile .stats{gap:12px 18px}
+.mobile #shbar{border-radius:10px;padding:4px;gap:4px}
+.mobile #shbar button,.mobile #shbar input{width:40px;height:38px}
+.mobile .zsel{display:none}
+
+/* ---- Heatmap / News / Screener ---- */
+.mobile #hmbox{width:100%;min-width:0}
+.mobile .hmbar{gap:8px}
+.mobile .hmbar .seg{flex-wrap:wrap}
+.mobile .seg button{padding:9px 12px}
+.mobile .hmleg i{width:120px}
+.mobile .tile:hover{outline:0}
+.mobile .ncard img{width:88px;height:60px}
+.mobile .ncard{gap:10px}
+.mobile #nsym,.mobile #scq,.mobile #scsec,.mobile #sccap{width:100%!important}
+.mobile #scp1,.mobile #scp2{width:calc(50% - 4px)!important}
+.mobile #schi{grid-template-columns:1fr;gap:6px}
+.mobile #t-screener.on{display:block;height:auto}
+.mobile #t-screener .panel{min-height:0!important}
+.mobile #t-screener .wrap{max-height:none!important}
+.mobile #sctbl thead th{top:0}
+
+/* ---- Menu: full screen ---- */
+.mobile #menu{width:100%!important;max-width:100%;border-left:0;padding:calc(14px + var(--safe-t)) 16px calc(24px + var(--safe-b))}
+.mobile #menu .x{font-size:20px;min-width:44px;min-height:44px}
+.mobile .mrow{flex-wrap:wrap}
+.mobile .arow .ai{visibility:visible;padding:10px 12px}
+.mobile .arow .aname{padding:12px 8px}
+.mobile .aplus{width:38px;height:38px}
+.mobile #menu input{min-height:42px}
+
+/* ---- Trading: bottom sheet that leaves the chart visible above it ---- */
+.mobile #trade{max-height:none;order:0;top:auto;left:0;right:0;bottom:0;width:100%;height:calc(var(--vh,1vh)*54);border-left:0;border-top:1px solid #3a3a3a;border-radius:16px 16px 0 0;padding:10px 14px calc(14px + var(--safe-b));box-shadow:0 -8px 30px rgba(0,0,0,.7);z-index:60}
+.mobile.tfull #trade{height:calc(calc(var(--vh,1vh)*100) - var(--safe-t) - 8px)}
+.mobile #trade .thd{position:sticky;top:-10px;background:#0d0d0d;z-index:2;padding-top:6px}
+.mobile #trade .thd .x{width:44px;height:44px;font-size:18px}
+.mobile #texp{display:inline-block}
+.mobile #tside button,.mobile #ttype button{padding:12px 4px}
+.mobile .tquick button{padding:8px 14px}
+.mobile .tgo{padding:14px;font-size:16px}
+.mobile .tpin{width:44px}
+.mobile #tform input,.mobile #tform select{min-height:44px}
+.mobile .tb{padding:8px 12px;font-size:13px}
+.mobile .tsum{grid-template-columns:1fr 1fr}
+#texp{display:none}
+
+/* ---- Indicators window: full screen ---- */
+.mobile .imbox{width:100vw;height:calc(var(--vh,1vh)*100);border-radius:0;border:0}
+.mobile .imbd{grid-template-columns:1fr;overflow:auto;display:block}
+.mobile .imcol+.imcol{border-left:0;border-top:1px solid var(--ln)}
+.mobile .imhd{padding-top:calc(14px + var(--safe-t))}
+.mobile .imhd .x{width:44px;height:44px}
+.mobile .irow{flex-wrap:wrap}
+.mobile .irow b{width:100%}
+.mobile dialog{width:94vw}
+
+/* while trading on the chart tab: hide the header and shrink the chart so it stays visible above the sheet */
+body.mobile.tradeopen[data-tab=charts] #top{display:none}
+body.mobile.tradeopen[data-tab=charts] .cvwrap{height:calc(calc(var(--vh,1vh)*46) - var(--safe-t) - 26px)}
+body.mobile.tradeopen.tfull[data-tab=charts] .cvwrap{height:min(calc(var(--vh,1vh)*54),460px)}
+body.mobile.tradeopen[data-tab=charts] .stats{display:none}
+
+/* ---- chart type / candle size / range as three dropdown buttons ---- */
+.mobile .ctl #ctype,.mobile .ctl #ivl,.mobile .ctl #ranges{display:none}
+.mobile #cdd{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+.mobile #cdd .dd{flex:0 1 auto}
+.mobile #cdd .btn{min-height:38px;padding:7px 12px;font-size:14px;white-space:nowrap}
+.mobile #cdd .btn::after{content:" ▾";color:var(--mu)}
+.mobile #cdd .ddm{min-width:150px;max-height:50vh;max-height:calc(var(--vh,1vh)*50);overflow:auto}
+.mobile #cdd .ddm .it{padding:12px 16px;font-size:15px}
+.mobile .ctl #cvreset{order:0}
+.mobile .ctl #cdd{order:0}
+
+/* ---- heatmap: only My holdings / Market stay out; the rest lives in a closed menu ---- */
+#hmmenu,#scmbtn,#nfbtn{display:none}
+.mobile #hmmenu,.mobile #scmbtn,.mobile #nfbtn{display:inline-flex}
+.mobile .hmbar:has(#hmctl[hidden]) #hmmenu{display:none}
+.mobile #hmctl{display:none!important}
+.mobile #hmctl.mopen:not([hidden]){display:flex!important;flex-direction:column;align-items:stretch;gap:8px;width:100%;padding:10px;border:1px solid var(--ln);background:#0d0d0d}
+.mobile #hmctl .seg{display:flex;flex-wrap:wrap}
+.mobile #hmctl .seg button{flex:1 1 40%}
+
+/* no visible scrollbars (phones already hide them; this makes the desktop test window match) */
+.mobile *{scrollbar-width:none}
+.mobile *::-webkit-scrollbar{display:none;width:0;height:0}
+html:has(body.mobile),html:has(body.mobile) body{scrollbar-width:none}
+
+/* ---- screener: one row of presets, everything else in a closed Filters menu ---- */
+.mobile #scpre{display:flex;flex-wrap:nowrap;width:100%}
+.mobile #scpre button{flex:1 1 0;min-width:0;padding:10px 2px;font-size:13px;white-space:nowrap}
+.mobile #scmenu{display:none}
+.mobile #scmenu.mopen{display:flex;flex-wrap:wrap;gap:8px;width:100%;padding:10px;border:1px solid var(--ln);background:#0d0d0d}
+.mobile #scmenu #scref{flex:1 1 100%}
+
+/* ---- icon buttons (funnel, refresh) ---- */
+.mobile .ibtn{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:40px;padding:0;font-size:20px;line-height:1}
+.mobile .ibtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mobile .ibtn.on{background:#fff;color:#000;border-color:#fff}
+
+/* ---- header: status / Alpaca error text at the right of the market line ---- */
+.mobile #hrow2{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}
+.mobile #hrow2{flex-wrap:nowrap;align-items:flex-start}
+.mobile #hrow2 #mkt{flex:1 1 0;min-width:0;font-size:12px;white-space:normal!important}
+.mobile #hrow2 #status{flex:0 1 auto;margin:0 0 0 auto;max-width:55%;text-align:right;font-size:12px}
+.mobile #hrow2 #status:empty{display:none}
+
+/* ---- screener row: presets + funnel inline ---- */
+.mobile #screw{display:flex;gap:6px;width:100%;align-items:stretch}
+.mobile #screw #scpre{flex:1 1 0;min-width:0;width:auto}
+.mobile #scpre button{font-size:12px;padding:10px 1px}
+
+/* ---- news: Source dropdown, funnel, refresh on one line ---- */
+.mobile #nsrc,.mobile #nscopewrap{display:none}
+.mobile #nrow{display:flex;gap:6px;width:100%;align-items:stretch}
+.mobile #nrow .dd{flex:1 1 auto;min-width:0}
+.mobile #nrow .dd>.btn{width:100%;min-height:40px;text-align:left;white-space:nowrap}
+.mobile #nrow .dd>.btn::after{content:" ▾";color:var(--mu)}
+.mobile #nrow .ddm{min-width:100%}
+.mobile #nmenu{display:none}
+.mobile #nmenu.mopen{display:flex;flex-direction:column;gap:8px;width:100%;padding:10px;border:1px solid var(--ln);background:#0d0d0d}
+.mobile #nmenu .seg{display:flex}
+.mobile #nmenu .seg button{flex:1 1 0;padding:10px 4px}
+.mobile #nmenu #nsym{width:100%!important}
+.mobile #nnote{display:block;width:100%}
+
+/* ---- charts: search + holdings bottom sheet ---- */
+.mobile #t-charts>aside.panel{position:fixed;left:0;right:0;bottom:calc(var(--nav) + var(--safe-b));z-index:35;margin:0;padding:0 12px 10px;border:0;border-radius:16px 16px 0 0;background:#0d0d0d;box-shadow:0 -1px 0 #3a3a3a,-1px 0 0 #3a3a3a,1px 0 0 #3a3a3a,0 -6px 20px rgba(0,0,0,.6);height:84px;max-height:none;overflow:hidden;will-change:height;transition:height .24s cubic-bezier(.2,.8,.2,1)}
+.mobile #t-charts>aside.panel.mopen{height:calc(var(--vh,1vh)*62);overflow-y:auto}
+.mobile #t-charts>aside .shh{flex:none;position:sticky;top:-2px;z-index:3;height:28px;margin-top:0;box-sizing:border-box;padding-top:11px;margin:0 -12px;box-shadow:0 -2px 0 #0d0d0d;display:flex;align-items:flex-start;justify-content:center;background:#0d0d0d;touch-action:none;cursor:grab;user-select:none}
+.mobile #t-charts>aside .shh i{display:block;width:44px;height:5px;border-radius:3px;background:#555}
+body.tradeopen.mobile #t-charts>aside.panel{display:none}
+body.mobile[data-tab=charts]:not(.tradeopen) main{padding-bottom:calc(var(--nav) + var(--safe-b) + 100px)}
+body.mobile[data-tab=charts]:not(.tradeopen) #tradebtn.fab{bottom:calc(var(--nav) + var(--safe-b) + 98px)}
+.mobile #t-charts>aside #q{flex:none;position:sticky;top:26px;z-index:2;margin:0;width:100%;box-sizing:border-box;border-radius:8px;box-shadow:0 -6px 0 #0d0d0d,0 8px 0 #0d0d0d,0 0 0 12px #0d0d0d}
