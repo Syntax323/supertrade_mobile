@@ -1,6 +1,6 @@
 {
   "appId": "com.stockmonitor.mobile",
-  "appName": "Stock Monitor",
+  "appName": "SuperTrade",
   "webDir": "dist",
   "backgroundColor": "#000000",
   "server": { "androidScheme": "https" }
