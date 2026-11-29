@@ -33,6 +33,7 @@ jobs:
       - name: Create the Android project and sync the web build
         run: |
           npx cap add android
+          npx capacitor-assets generate --android
           npx cap sync android
 
       - name: Build the debug APK
