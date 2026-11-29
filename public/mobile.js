@@ -29,6 +29,37 @@
   new MutationObserver(syncNav).observe($('.tabs'), { subtree: true, attributes: true, attributeFilter: ['class'] });
   syncNav();
 
+  /* the header sits outside the scrolling area, so a vertical drag on it is passed on to the page (with a little momentum) */
+  (() => {
+    const top = $('#top'), main = $('main');
+    if (!top || !main) return;
+    let y0 = null, last = 0, t = 0, v = 0, raf = 0, moved = false;
+    const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+    top.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) { y0 = null; return; }
+      stop(); y0 = last = e.touches[0].clientY; t = performance.now(); v = 0; moved = false;
+    }, { passive: true });
+    top.addEventListener('touchmove', (e) => {
+      if (y0 == null) return;
+      const y = e.touches[0].clientY, now = performance.now(), dt = Math.max(1, now - t);
+      if (!moved && Math.abs(y - y0) < 6) return;
+      moved = true;
+      v = (last - y) / dt * 0.7 + v * 0.3;
+      main.scrollTop += last - y; last = y; t = now;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    const end = () => {
+      if (y0 == null) return;
+      y0 = null;
+      if (!moved || Math.abs(v) < 0.1) return;
+      let vel = v * 16;
+      const step = () => { main.scrollTop += vel; vel *= 0.95; if (Math.abs(vel) > 0.4) raf = requestAnimationFrame(step); else raf = 0; };
+      raf = requestAnimationFrame(step);
+    };
+    top.addEventListener('touchend', end);
+    top.addEventListener('touchcancel', end);
+  })();
+
   /* the Trade button floats above the tab bar */
   const fb = $('#tradebtn');
   fb.classList.add('fab');
