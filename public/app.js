@@ -886,6 +886,17 @@ $('#pvcv').onmousemove=e=>{
   pvHover=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left-P.l)/(W-P.l-P.r)*(n-1))));drawPV();
 };
 $('#pvcv').onmouseleave=()=>{pvHover=-1;drawPV()};
+/* touch: vertical drags scroll the page (touch-action:pan-y); a mostly-horizontal drag scrubs the values */
+{const cv=$('#pvcv');let t0=null;
+  cv.addEventListener('touchstart',e=>{t0=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+  cv.addEventListener('touchmove',e=>{
+    if(!t0||!pvGeo.n)return;const t=e.touches[0];
+    if(Math.abs(t.clientY-t0.y)>Math.abs(t.clientX-t0.x)+6)return;
+    const r=cv.getBoundingClientRect(),{P,W,n}=pvGeo;
+    pvHover=Math.max(0,Math.min(n-1,Math.round((t.clientX-r.left-P.l)/(W-P.l-P.r)*(n-1))));drawPV();
+  },{passive:true});
+  cv.addEventListener('touchend',()=>{t0=null});
+}
 
 const PIE=['#4ea1ff','#00d26a','#e0b341','#ff6f91','#b085f5','#2ec4b6','#ff9f45','#9aa5b1','#7bd88f','#f25f5c','#5c7cfa','#c9a227'];
 function drawPie(){
