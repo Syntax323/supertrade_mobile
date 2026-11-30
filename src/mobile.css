@@ -215,3 +215,7 @@ body.mobile[data-tab=charts]:not(.tradeopen) #tradebtn.fab{bottom:calc(var(--nav
 .mobile #t-charts>aside #q{flex:none;position:sticky;top:26px;z-index:2;margin:0;width:100%;box-sizing:border-box;border-radius:8px;box-shadow:0 -6px 0 #0d0d0d,0 8px 0 #0d0d0d,0 0 0 12px #0d0d0d}
 .mobile #top{touch-action:none;user-select:none;-webkit-user-select:none}
 .mobile #pvcv{touch-action:pan-y}
+/* the trading sheet scrolls as one page: nothing inside it may shrink (the orders/positions list was squeezed to 0 height) */
+.mobile #trade>*{flex:none}
+.mobile #trade .tlist{min-height:160px;padding-bottom:8px}
+.mobile #trade .ttabs{position:sticky;top:var(--thh,56px);z-index:2;background:#0d0d0d;margin-top:0}
