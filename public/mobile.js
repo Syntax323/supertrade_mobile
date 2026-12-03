@@ -252,6 +252,10 @@
   /* the trading sheet: taller toggle, and bring the chart into view above it */
   const closeFull = () => document.body.classList.remove('tfull');
   $('#texp').addEventListener('click', () => document.body.classList.toggle('tfull'));
+  /* keep the Positions / Orders / History tabs pinned under the sheet header while the list scrolls */
+  const setThh = () => { const t = $('#trade .thd'); if (t && t.offsetHeight) $('#trade').style.setProperty('--thh', Math.max(0, t.offsetHeight - 10) + 'px'); };
+  window.addEventListener('resize', setThh);
+  new MutationObserver(setThh).observe($('#trade'), { attributes: true, attributeFilter: ['hidden', 'class'] });
   const baseOpen = window.tradeOpen;
   if (typeof baseOpen === 'function') {
     window.tradeOpen = function (on) {
